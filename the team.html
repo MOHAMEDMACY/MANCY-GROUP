@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Mancy Group | Immersive Team Profiles</title>
+    <link rel="icon" type="image/x-icon" href="img/shark.ico">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ffffff",
+                        "accent": "#1337ec",
+                        "black-pure": "#000000",
+                        "background-dark": "#050505",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply bg-black-pure text-white font-display overflow-x-hidden;
+            }
+        }
+        .code-glass {
+            background: rgba(255, 255, 255, 0.015);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .code-glass:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transform: translateY(-4px);
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .particle-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(circle at 50% 50%, #000000 0%, #000000 100%);
+        }
+        .particle-bg::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.2) 0.5px, transparent 0.5px);
+            background-size: 80px 80px;
+            mask-image: radial-gradient(circle at center, black, transparent 80%);
+        }
+        .shark-watermark-fixed {
+            opacity: 0.02;
+            pointer-events: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60vw;
+            z-index: 0;
+            filter: blur(2px);
+        }
+        .hero-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.03) 0%, transparent 60%);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 1;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen relative selection:bg-white selection:text-black">
+    <div class="particle-bg"></div>
+    <div class="hero-glow"></div>
+    <div class="shark-watermark-fixed">
+        <svg fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M42.4379 44C42.4379 44 36.0744 33.9038 41.1692 24C46.8624 12.9336 42.2078 4 42.2078 4L7.01134 4C7.01134 4 11.6577 12.932 5.96912 23.9969C0.876273 33.9029 7.27094 44 7.27094 44L42.4379 44Z">
+            </path>
+        </svg>
+    </div>
+
+    <nav class="fixed top-0 w-full z-50 px-6 py-6 flex justify-between items-center bg-black-pure/80 backdrop-blur-md border-b border-white/5 transition-all duration-300"
+        id="navbar">
+        <a href="index.html" class="flex items-center gap-2 group">
+            <span class="material-icons text-white text-3xl group-hover:text-blue-400 transition-colors">waves</span>
+            <span class="font-display font-bold tracking-tighter text-2xl">MANCY GROUP</span>
+        </a>
+        <div class="hidden md:flex items-center gap-8 text-sm font-medium tracking-widest text-white/60">
+            <a class="hover:text-white transition-colors" href="index.html" data-i18n="nav_home">HOME</a>
+            <a class="hover:text-white transition-colors text-white" href="the team.html" data-i18n="nav_team">TEAM</a>
+            <a class="hover:text-white transition-colors" href="Elevate.html" data-i18n="nav_about">ABOUT</a>
+            <a class="px-5 py-2 glass rounded-full text-white hover:bg-white hover:text-black transition-all duration-300"
+                href="Brief introduction.html" data-i18n="nav_booking">BOOKING</a>
+            <button id="lang-toggle-desktop"
+                class="px-5 py-2 glass rounded-full text-white hover:bg-white/10 transition-all duration-300 cursor-pointer text-sm font-medium">Arabic</button>
+        </div>
+        <div class="flex items-center gap-4 md:hidden">
+            <button id="lang-toggle-mobile" class="px-3 py-1 glass rounded-full text-white text-xs">Arabic</button>
+            <div class="text-white" id="mobile-menu-btn">
+                <span class="material-icons cursor-pointer hover:text-blue-400 transition-colors">menu</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu"
+        class="fixed inset-0 bg-black/95 z-40 transform translate-x-full transition-transform duration-300 flex flex-col items-center justify-center">
+        <div class="flex flex-col gap-8 text-2xl font-display font-bold tracking-widest text-center">
+            <a href="index.html" class="mobile-link text-white/60 hover:text-white transition-colors"
+                data-i18n="mobile_home">HOME</a>
+            <a href="the team.html" class="mobile-link text-white hover:text-blue-400 transition-colors"
+                data-i18n="mobile_team">TEAM</a>
+            <a href="Elevate.html" class="mobile-link text-white/60 hover:text-white transition-colors"
+                data-i18n="mobile_about">ABOUT</a>
+            <a href="Brief introduction.html" class="mobile-link text-white/60 hover:text-white transition-colors"
+                data-i18n="mobile_booking">BOOKING</a>
+        </div>
+    </div>
+
+    <div class="relative z-10 flex flex-col w-full pt-20">
+        <main class="flex-grow">
+            <div class="px-4 md:px-10 flex justify-center py-24 md:py-32">
+                <div class="flex flex-col items-center text-center max-w-[900px]">
+                    <span class="text-white/30 text-[10px] font-bold uppercase tracking-[0.5em] mb-6"
+                        data-i18n="team_header_overline">Mancy Group Intelligence</span>
+                    <h1 class="text-white text-6xl md:text-8xl font-bold leading-[1] tracking-tight mb-8"
+                        data-i18n="team_hero_title">
+                        The Team
+                    </h1>
+                    <p class="text-white/50 text-xl md:text-2xl font-light leading-relaxed max-w-[600px]"
+                        data-i18n="team_hero_desc">
+                        A high-performance collective of architects and developers building at the frontier of
+                        technology.
+                    </p>
+                </div>
+            </div>
+            <div class="px-4 md:px-10 flex justify-center pb-16">
+                <div class="flex gap-4 justify-center flex-wrap">
+                    <button
+                        class="px-6 py-2 rounded-full border border-white/20 text-white text-xs font-medium bg-white/5 backdrop-blur-md"
+                        data-i18n="team_filter_all">All Members</button>
+                    <button
+                        class="px-6 py-2 rounded-full border border-white/5 text-white/40 text-xs font-medium hover:border-white/20 hover:text-white transition-all"
+                        data-i18n="team_filter_eng">Engineering</button>
+                    <button
+                        class="px-6 py-2 rounded-full border border-white/5 text-white/40 text-xs font-medium hover:border-white/20 hover:text-white transition-all"
+                        data-i18n="team_filter_des">Design</button>
+                    <button
+                        class="px-6 py-2 rounded-full border border-white/5 text-white/40 text-xs font-medium hover:border-white/20 hover:text-white transition-all"
+                        data-i18n="team_filter_arch">Architecture</button>
+                </div>
+            </div>
+            <div class="px-4 md:px-10 flex justify-center pb-32">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 w-full max-w-[1280px]">
+                    <!-- Member 1: Alex Rivera -->
+                    <div class="code-glass p-4 rounded-3xl group">
+                        <div class="relative overflow-hidden rounded-2xl aspect-[4/5] mb-5 bg-neutral-900/50">
+                            <div class="w-full h-full bg-center bg-no-repeat bg-cover transition-transform duration-1000 group-hover:scale-110"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB40OPoJwlBxwP1Np7-6naeZbk_nS3V0OP5DufFSUb1ZGoL_Xcm2cGvIVAOb1fc_3nlvjh7bafCoY_zwW-9BUrrhrbVCdz_tq_I2-ADcn8VDlFAURhr1gcLhZx3cEVoBvFIYH0DxlzBP0fL8CF85IBeta1PWfpbJgIWp3epWJ_9aRHMCEEVLcHPTv4vKX_bJepGQ25c9U3p7_Ox1Ej0KyC6rijNggZ0YQ6QS2M9AdfP3t-aN1_3DT2y-HOPIlm-fc6WtKkjlfWHh8k");'>
+                            </div>
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black-pure/80 via-transparent to-transparent opacity-60">
+                            </div>
+                        </div>
+                        <div class="px-2">
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="text-white text-lg font-medium tracking-tight" data-i18n="member_name_alex">
+                                    Alex Rivera</h3>
+                                <span
+                                    class="material-symbols-outlined text-white/10 text-base transition-opacity group-hover:opacity-100 opacity-30">arrow_outward</span>
+                            </div>
+                            <p class="text-white/30 text-[10px] font-bold uppercase tracking-widest mb-3"
+                                data-i18n="member_title_alex">Lead Architect</p>
+                            <p class="text-white/50 text-sm leading-relaxed font-light" data-i18n="member_desc_alex">
+                                Architecting scalable enterprise solutions with precision and future-proof design.</p>
+                        </div>
+                    </div>
+                    <!-- Member 2: Sarah Chen -->
+                    <div class="code-glass p-4 rounded-3xl group">
+                        <div class="relative overflow-hidden rounded-2xl aspect-[4/5] mb-5 bg-neutral-900/50">
+                            <div class="w-full h-full bg-center bg-no-repeat bg-cover transition-transform duration-1000 group-hover:scale-110"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBdlh3JdfrM78pPQvdl-LRjoVTse3FuhpjuUlQOPSc5o4nvTNg1Oope7wZsciC9m8fb1lUbFToy44AtWA0760dKdsmYsENb7Z7KCAivaRejJ08VDrr74gzRWPdoHNzm-8EGL93O6BNqrLS1UfLeAqdrQlEYHtQ6DW9Eym3cOWIO2h9iGSKS6eUgJJKEjaSsM9kIDY4ftW0FGKZ6MTe2zgR2yHMKgW2AF31s3yUL5KZRNcD-mERasHdGVZqU9X0iGqJ4tuaBXMjQ6mk");'>
+                            </div>
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black-pure/80 via-transparent to-transparent opacity-60">
+                            </div>
+                        </div>
+                        <div class="px-2">
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="text-white text-lg font-medium tracking-tight" data-i18n="member_name_sarah">
+                                    Sarah Chen</h3>
+                                <span
+                                    class="material-symbols-outlined text-white/10 text-base transition-opacity group-hover:opacity-100 opacity-30">arrow_outward</span>
+                            </div>
+                            <p class="text-white/30 text-[10px] font-bold uppercase tracking-widest mb-3"
+                                data-i18n="member_title_sarah">Senior React Developer</p>
+                            <p class="text-white/50 text-sm leading-relaxed font-light" data-i18n="member_desc_sarah">
+                                Building performant, accessible, and highly reactive user interfaces for the modern web.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Member 3: Jordan Smith -->
+                    <div class="code-glass p-4 rounded-3xl group">
+                        <div class="relative overflow-hidden rounded-2xl aspect-[4/5] mb-5 bg-neutral-900/50">
+                            <div class="w-full h-full bg-center bg-no-repeat bg-cover transition-transform duration-1000 group-hover:scale-110"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBLxSSXfx-Tvy7Nn-_WDTRkcTjHzoMd615PdMmCA1tY1y2d8Tcswh_dYWvjf9eRXp8P4Lhr0vLXHTm8SIyA7Hez5_vm8DIiBkRJ5K4Wq6V7qP_fcIkti795cSpGEAYgkSi-HVfKTYpCUQiyAN18s6T7v3NjF2Suy_0HEFA3rNSj7FkRAJaUjtYjOVwN2hFP5y7b4MeOgqbx4soOIjgaDbV_kuvwC9t8GLD2BvHuPxGnVLV36cZZcLOB32wLdttipHrXgLFaOS0Ot3w");'>
+                            </div>
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black-pure/80 via-transparent to-transparent opacity-60">
+                            </div>
+                        </div>
+                        <div class="px-2">
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="text-white text-lg font-medium tracking-tight"
+                                    data-i18n="member_name_jordan">Jordan Smith</h3>
+                                <span
+                                    class="material-symbols-outlined text-white/10 text-base transition-opacity group-hover:opacity-100 opacity-30">arrow_outward</span>
+                            </div>
+                            <p class="text-white/30 text-[10px] font-bold uppercase tracking-widest mb-3"
+                                data-i18n="member_title_jordan">UI/UX Designer</p>
+                            <p class="text-white/50 text-sm leading-relaxed font-light" data-i18n="member_desc_jordan">
+                                Crafting immersive and modern user experiences that delight and convert users.</p>
+                        </div>
+                    </div>
+                    <!-- Member 4: Elena Rodriguez -->
+                    <div class="code-glass p-4 rounded-3xl group">
+                        <div class="relative overflow-hidden rounded-2xl aspect-[4/5] mb-5 bg-neutral-900/50">
+                            <div class="w-full h-full bg-center bg-no-repeat bg-cover transition-transform duration-1000 group-hover:scale-110"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDIKVdd9xPU4lW2wx7eezSs-FtDVkd86ssTJTLi80pmB69_N-e-lXZD4U4AT9vW3x9ilERDLjMdELdKX4ebnShGqDVVeHY3htFEeHU0WZtLfwFwrcz5m4HLMRV0IEbBXvXP4KKAXcehSXUgu9hm7q94MFZ9JTH75kKuyWP_Dy2IBr7wZZHRGUwklAcQO-uGYOiB3s_3s1oZyZhjfQykKV7cXYCnI8GETReaI3odH-eEMKqEJeiXue7Dgg2VorkqYHj94FhwsxAzcOs");'>
+                            </div>
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black-pure/80 via-transparent to-transparent opacity-60">
+                            </div>
+                        </div>
+                        <div class="px-2">
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="text-white text-lg font-medium tracking-tight" data-i18n="member_name_elena">
+                                    Elena Rodriguez</h3>
+                                <span
+                                    class="material-symbols-outlined text-white/10 text-base transition-opacity group-hover:opacity-100 opacity-30">arrow_outward</span>
+                            </div>
+                            <p class="text-white/30 text-[10px] font-bold uppercase tracking-widest mb-3"
+                                data-i18n="member_title_elena">Mobile Specialist</p>
+                            <p class="text-white/50 text-sm leading-relaxed font-light" data-i18n="member_desc_elena">
+                                Specializing in high-performance native mobile apps for iOS and Android platforms.</p>
+                        </div>
+                    </div>
+                    <!-- Member 5: Marcus Thorne -->
+                    <div class="code-glass p-4 rounded-3xl group">
+                        <div class="relative overflow-hidden rounded-2xl aspect-[4/5] mb-5 bg-neutral-900/50">
+                            <div class="w-full h-full bg-center bg-no-repeat bg-cover transition-transform duration-1000 group-hover:scale-110"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB4OREFis4iAa00QtxNgapm_1znCT4tNOHL2l3kqkEbdkrUCp5LerVzwm0eyni3lJ3eBdTZVbXBIIcIdP_wvXrmHutdv2DR3mrndl-7Jy5915RSdy-nM2zMmtcEU8scdU5HrFuXw-EbmHAE6crRG2Z8-5_gQWWg2Umc82AnQWAX5iZVBzrsp7WdD9_BYmb6ewRvbwkjY5A7mla068CH4FwCgnCVl1mIpUVoLzOqsSVm62SCPL3Ed1bWIz6uicfa6kmv326LjPupo8I");'>
+                            </div>
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black-pure/80 via-transparent to-transparent opacity-60">
+                            </div>
+                        </div>
+                        <div class="px-2">
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="text-white text-lg font-medium tracking-tight"
+                                    data-i18n="member_name_marcus">Marcus Thorne</h3>
+                                <span
+                                    class="material-symbols-outlined text-white/10 text-base transition-opacity group-hover:opacity-100 opacity-30">arrow_outward</span>
+                            </div>
+                            <p class="text-white/30 text-[10px] font-bold uppercase tracking-widest mb-3"
+                                data-i18n="member_title_marcus">DevOps Engineer</p>
+                            <p class="text-white/50 text-sm leading-relaxed font-light" data-i18n="member_desc_marcus">
+                                Optimizing cloud infrastructure and CI/CD pipelines for high-scale operations.</p>
+                        </div>
+                    </div>
+                    <!-- Member 6: Liam Vance -->
+                    <div class="code-glass p-4 rounded-3xl group">
+                        <div class="relative overflow-hidden rounded-2xl aspect-[4/5] mb-5 bg-neutral-900/50">
+                            <div class="w-full h-full bg-center bg-no-repeat bg-cover transition-transform duration-1000 group-hover:scale-110"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC-q8FZMmA1BJcOnl6fwIdowEaL6c9XplqVTYnnuuPGD3y2qO8u_do78C9JUPjBf94YAL2X5nv2sgxwbIX7luAiHDV9F6o1AaqUh2NFgJ0MmRIwws2taqQunEPMeNwT8NbtXljxrkG34pT24ltvuzwJQZ_ycAGzW7lKjaMrSM3yQYQb6l6BkDcsregFWk6xO6VC6JF0oT0hBqwqgIlDfrgnpMT0j1OrlmNWy8OpJbbGSDR4p7fcpqu0wmBm43q3tqkoSN25xNYUz90");'>
+                            </div>
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black-pure/80 via-transparent to-transparent opacity-60">
+                            </div>
+                        </div>
+                        <div class="px-2">
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="text-white text-lg font-medium tracking-tight" data-i18n="member_name_liam">
+                                    Liam Vance</h3>
+                                <span
+                                    class="material-symbols-outlined text-white/10 text-base transition-opacity group-hover:opacity-100 opacity-30">arrow_outward</span>
+                            </div>
+                            <p class="text-white/30 text-[10px] font-bold uppercase tracking-widest mb-3"
+                                data-i18n="member_title_liam">Product Manager</p>
+                            <p class="text-white/50 text-sm leading-relaxed font-light" data-i18n="member_desc_liam">
+                                Driving product strategy from concept to launch with data-driven insights.</p>
+                        </div>
+                    </div>
+                    <!-- Member 7: Sophia Wu -->
+                    <div class="code-glass p-4 rounded-3xl group">
+                        <div class="relative overflow-hidden rounded-2xl aspect-[4/5] mb-5 bg-neutral-900/50">
+                            <div class="w-full h-full bg-center bg-no-repeat bg-cover transition-transform duration-1000 group-hover:scale-110"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCqXhWzXV9w2KgKaWYrm9udeRdjare5lv_i3VT-LEqkDLdg7zNSpy5_1Cc8ornHEVS6dYfQ66sJMR8zCiPLDNzSBVQTt8oBG2dSQLU6wQ0IATF99KXrEYNBG_rIbSP8RL730ngUlJxIKJ_pLSNXVKjnmWzbrsCDrWI52QL2rjskmrx9x-SlkvkLdxEv2ho1omtw3EjbKUWZFD0fH39cFi7ilMgNiwSZLMs92ioqjgS2q3kDfAGfOdPHC7RdjEx6tFV3QRKKF4Z5V9w");'>
+                            </div>
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black-pure/80 via-transparent to-transparent opacity-60">
+                            </div>
+                        </div>
+                        <div class="px-2">
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="text-white text-lg font-medium tracking-tight"
+                                    data-i18n="member_name_sophia">Sophia Wu</h3>
+                                <span
+                                    class="material-symbols-outlined text-white/10 text-base transition-opacity group-hover:opacity-100 opacity-30">arrow_outward</span>
+                            </div>
+                            <p class="text-white/30 text-[10px] font-bold uppercase tracking-widest mb-3"
+                                data-i18n="member_title_sophia">Backend Lead</p>
+                            <p class="text-white/50 text-sm leading-relaxed font-light" data-i18n="member_desc_sophia">
+                                Designing robust, secure, and blazing fast server-side architectures.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="px-4 md:px-10 flex justify-center py-32">
+                <div
+                    class="code-glass rounded-[3rem] w-full max-w-[1200px] overflow-hidden p-16 md:p-32 text-center border-white/[0.03]">
+                    <h2 class="text-white text-5xl md:text-7xl font-bold mb-12 max-w-[800px] mx-auto leading-tight tracking-tight"
+                        data-i18n="team_cta_title">
+                        Ready to build the future?
+                    </h2>
+                    <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                        <button
+                            class="px-12 py-5 bg-white text-black font-bold rounded-full hover:bg-white/90 transition-all text-sm uppercase tracking-widest"
+                            data-i18n="team_cta_start">Start a Project</button>
+                        <button
+                            class="px-12 py-5 code-glass text-white font-bold rounded-full hover:bg-white/10 transition-all text-sm uppercase tracking-widest border-white/10"
+                            data-i18n="team_cta_join">Join the Group</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer class="px-4 md:px-10 py-16">
+            <div class="code-glass rounded-[2rem] p-10 max-w-[1280px] mx-auto">
+                <div
+                    class="flex flex-col md:flex-row justify-between items-center gap-12 text-white/20 text-[11px] uppercase tracking-[0.2em] font-medium">
+                    <div class="flex items-center gap-6">
+                        <div class="size-6 opacity-30">
+                            <svg fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M42.4379 44C42.4379 44 36.0744 33.9038 41.1692 24C46.8624 12.9336 42.2078 4 42.2078 4L7.01134 4C7.01134 4 11.6577 12.932 5.96912 23.9969C0.876273 33.9029 7.27094 44 7.27094 44L42.4379 44Z">
+                                </path>
+                            </svg>
+                        </div>
+                        <p data-i18n="footer_tagline">© 2024 Mancy Group. High-End Technology Collective.</p>
+                    </div>
+                    <div class="flex gap-12">
+                        <a class="hover:text-white/60 transition-colors" href="#">Twitter</a>
+                        <a class="hover:text-white/60 transition-colors" href="#">LinkedIn</a>
+                        <a class="hover:text-white/60 transition-colors" href="#"
+                            data-i18n="footer_link_legal">Legal</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Sticky Nav Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-4');
+                nav.classList.remove('py-6');
+            } else {
+                nav.classList.add('py-6');
+                nav.classList.remove('py-4');
+            }
+        });
+
+        // Mobile Menu Logic
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        let isMenuOpen = false;
+
+        if (mobileBtn && mobileMenu) {
+            mobileBtn.addEventListener('click', () => {
+                isMenuOpen = !isMenuOpen;
+                if (isMenuOpen) {
+                    mobileMenu.classList.remove('translate-x-full');
+                    document.body.style.overflow = 'hidden';
+                    mobileBtn.querySelector('span').innerText = 'close';
+                } else {
+                    mobileMenu.classList.add('translate-x-full');
+                    document.body.style.overflow = '';
+                    mobileBtn.querySelector('span').innerText = 'menu';
+                }
+            });
+        }
+    </script>
+    <script src="js/translations.js"></script>
+</body>
+
+</html>

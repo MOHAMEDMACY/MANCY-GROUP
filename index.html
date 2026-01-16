@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>MANCY GROUP</title>
+    <meta content="Portfolio of a modern web and app developer with a minimalist, shark-inspired aesthetic."
+        name="description" />
+    <link rel="icon" type="image/x-icon" href="img/shark.ico">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#ffffff",
+                        "background-light": "#f8f9fa",
+                        "background-dark": "#050505",
+                    },
+                    fontFamily: {
+                        display: ["Space Grotesk", "sans-serif"],
+                        sans: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.75rem",
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'drift': 'drift 20s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': {
+                                transform: 'translateY(0)'
+                            },
+                            '50%': {
+                                transform: 'translateY(-20px)'
+                            },
+                        },
+                        drift: {
+                            '0%': {
+                                transform: 'translate(0, 0)'
+                            },
+                            '100%': {
+                                transform: 'translate(100px, 100px)'
+                            },
+                        }
+                    }
+                },
+            },
+        };
+    </script>
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass:hover {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .particle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+
+<body class="bg-background-dark text-white font-sans selection:bg-white selection:text-black">
+    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-1/4 left-1/4 w-1 h-1 bg-white rounded-full animate-pulse-slow opacity-20"></div>
+        <div class="absolute top-1/2 left-1/3 w-1.5 h-1.5 bg-white rounded-full animate-pulse opacity-10"></div>
+        <div class="absolute top-3/4 left-1/2 w-1 h-1 bg-white rounded-full animate-pulse-slow opacity-25"></div>
+        <div class="absolute top-1/3 left-2/3 w-2 h-2 bg-white rounded-full animate-pulse opacity-5"></div>
+        <div class="absolute top-1/4 right-1/4 w-1 h-1 bg-white rounded-full animate-pulse-slow opacity-20"></div>
+        <div class="absolute bottom-1/4 left-1/4 w-1 h-1 bg-white rounded-full animate-pulse opacity-15"></div>
+        <div class="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] bg-white/5 blur-[120px] rounded-full"></div>
+        <div class="absolute -bottom-[10%] -right-[10%] w-[40%] h-[40%] bg-white/5 blur-[120px] rounded-full"></div>
+    </div>
+
+    <nav class="fixed top-0 w-full z-50 px-6 py-6 flex justify-between items-center bg-background-dark/80 backdrop-blur-md border-b border-white/5 transition-all duration-300"
+        id="navbar">
+        <a href="index.html" class="flex items-center gap-2 group">
+            <span class="material-icons text-white text-3xl group-hover:text-blue-400 transition-colors">waves</span>
+            <span class="font-display font-bold tracking-tighter text-2xl">MANCY GROUP</span>
+        </a>
+        <div class="hidden md:flex items-center gap-8 text-sm font-medium tracking-widest text-white/60">
+            <a class="hover:text-white transition-colors text-white" href="index.html" data-i18n="nav_home">HOME</a>
+            <a class="hover:text-white transition-colors" href="the team.html" data-i18n="nav_team">TEAM</a>
+            <a class="hover:text-white transition-colors" href="Elevate.html" data-i18n="nav_about">ABOUT</a>
+            <a class="px-5 py-2 glass rounded-full text-white hover:bg-white hover:text-black transition-all duration-300"
+                href="Brief introduction.html" data-i18n="nav_booking">BOOKING</a>
+            <button id="lang-toggle-desktop"
+                class="px-5 py-2 glass rounded-full text-white hover:bg-white/10 transition-all duration-300 cursor-pointer text-sm font-medium">Arabic</button>
+        </div>
+        <div class="flex items-center gap-4 md:hidden">
+            <button id="lang-toggle-mobile" class="px-3 py-1 glass rounded-full text-white text-xs">Arabic</button>
+            <div class="text-white" id="mobile-menu-btn">
+                <span class="material-icons cursor-pointer hover:text-blue-400 transition-colors">menu</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu"
+        class="fixed inset-0 bg-black/95 z-40 transform translate-x-full transition-transform duration-300 flex flex-col items-center justify-center">
+        <div class="flex flex-col gap-8 text-2xl font-display font-bold tracking-widest text-center">
+            <a href="index.html" class="mobile-link text-white hover:text-blue-400 transition-colors"
+                data-i18n="mobile_home">HOME</a>
+            <a href="the team.html" class="mobile-link text-white/60 hover:text-white transition-colors"
+                data-i18n="mobile_team">TEAM</a>
+            <a href="Elevate.html" class="mobile-link text-white/60 hover:text-white transition-colors"
+                data-i18n="mobile_about">ABOUT</a>
+            <a href="Brief introduction.html" class="mobile-link text-white/60 hover:text-white transition-colors"
+                data-i18n="mobile_booking">BOOKING</a>
+        </div>
+    </div>
+
+    <section class="relative min-h-screen flex flex-col items-center justify-center pt-24 px-6 overflow-hidden"
+        id="home">
+        <div class="relative z-10 text-center max-w-4xl mx-auto">
+            <div class="mb-12 inline-block">
+                <div class="relative group">
+                    <div
+                        class="absolute inset-0 bg-white/10 blur-3xl rounded-full scale-75 group-hover:scale-100 transition-transform duration-700">
+                    </div>
+                    <img alt="Shark Developer Logo"
+                        class="relative w-64 md:w-80 h-auto mx-auto filter brightness-125 contrast-125 animate-float drop-shadow-[0_0_30px_rgba(255,255,255,0.15)]"
+                        src="img/shark.jpg" />
+                </div>
+            </div>
+            <h1 class="font-display text-5xl md:text-8xl font-bold tracking-tighter mb-6 leading-tight">
+                <span data-i18n="hero_title_1">CRAFTING</span> <span class="text-white/40"
+                    data-i18n="hero_title_2">DIGITAL</span> <span data-i18n="hero_title_3">PREDATORS.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-white/50 max-w-2xl mx-auto mb-10 font-light leading-relaxed"
+                data-i18n="hero_desc">
+                Elite web & app development for those who want to dominate their ecosystem. Minimalism meet's technical
+                precision.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a class="bg-primary text-black px-8 py-4 rounded-full font-semibold hover:scale-105 transition-transform duration-300 flex items-center gap-2 group"
+                    href="#work">
+                    <span data-i18n="hero_btn_portfolio">VIEW PORTFOLIO</span>
+                    <span
+                        class="material-icons text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </a>
+                <a class="px-8 py-4 glass rounded-full font-semibold hover:bg-white/10 transition-colors border border-white/10"
+                    href="Brief introduction.html" data-i18n="hero_btn_talk">
+                    LET'S TALK
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-40">
+            <span class="material-icons">expand_more</span>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 relative z-10 border-y border-white/5 bg-white/[0.01]">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
+            <div>
+                <div class="text-4xl md:text-5xl font-display font-bold mb-2">50+</div>
+                <div class="text-white/40 text-xs tracking-widest uppercase" data-i18n="stats_projects">Projects Done
+                </div>
+            </div>
+            <div>
+                <div class="text-4xl md:text-5xl font-display font-bold mb-2">12k</div>
+                <div class="text-white/40 text-xs tracking-widest uppercase" data-i18n="stats_hours">Hours Coding</div>
+            </div>
+            <div>
+                <div class="text-4xl md:text-5xl font-display font-bold mb-2">100%</div>
+                <div class="text-white/40 text-xs tracking-widest uppercase" data-i18n="stats_uptime">Uptime Goals</div>
+            </div>
+            <div>
+                <div class="text-4xl md:text-5xl font-display font-bold mb-2">4</div>
+                <div class="text-white/40 text-xs tracking-widest uppercase" data-i18n="stats_depth">Years Depth</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CEO / Vision Section -->
+    <section class="py-32 px-6 relative z-10">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <div class="relative group">
+                <div
+                    class="absolute inset-0 bg-white/5 blur-2xl rounded-full transform -rotate-6 scale-90 opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+                </div>
+                <img src="img/ceo.jpg" alt="CEO"
+                    class="relative rounded-2xl w-full max-w-md mx-auto grayscale hover:grayscale-0 transition-all duration-700 border border-white/10 shadow-2xl">
+            </div>
+            <div>
+                <h2 class="font-display text-4xl font-bold mb-6" data-i18n="vision_title">THE VISION</h2>
+                <div class="w-12 h-1 bg-white mb-8"></div>
+                <p class="text-white/50 text-lg leading-relaxed mb-8" data-i18n="vision_text">"Code is not just syntax;
+                    it's the architecture of the future. At Mancy Group, we don't just build websites; we craft digital
+                    ecosystems that dominate markets through precision, speed, and aesthetic excellence."</p>
+                <div>
+                    <p class="font-display font-bold text-2xl tracking-tight mb-1">M.T. MANCY</p>
+                    <p class="text-white/40 text-sm tracking-widest uppercase font-medium" data-i18n="vision_role">
+                        Founder & Lead Architect</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 px-6 relative" id="work">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                <div>
+                    <h2 class="font-display text-4xl md:text-6xl font-bold mb-4" data-i18n="works_title">SELECTED WORKS
+                    </h2>
+                    <p class="text-white/40 text-lg max-w-lg" data-i18n="works_desc">A showcase of high-performance
+                        applications built with modern stacks.</p>
+                </div>
+                <div class="text-sm font-bold tracking-widest flex items-center gap-4 border-b-2 border-white pb-2">
+                    <span data-i18n="works_link">ALL PROJECTS</span>
+                    <span class="material-icons text-sm">north_east</span>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="group relative overflow-hidden rounded-2xl aspect-[16/10] glass cursor-pointer">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent z-10 opacity-60"></div>
+                    <img alt="Abstract project visual"
+                        class="absolute inset-0 w-full h-full object-cover grayscale transition-all duration-700 group-hover:scale-110 group-hover:grayscale-0"
+                        src="img/Gemini_Generated_Image_w4bcyww4bcyww4bc.png" />
+                    <div class="absolute bottom-0 left-0 right-0 p-8 z-20">
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <span class="text-xs tracking-widest text-white/60 mb-2 block uppercase">Web
+                                    Application</span>
+                                <h3 class="text-2xl font-display font-bold">CRYPTO ARCHIVE</h3>
+                            </div>
+                            <div
+                                class="w-12 h-12 glass rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <span class="material-icons">arrow_outward</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-2xl aspect-[16/10] glass cursor-pointer">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent z-10 opacity-60"></div>
+                    <img alt="Code interface"
+                        class="absolute inset-0 w-full h-full object-cover grayscale transition-all duration-700 group-hover:scale-110 group-hover:grayscale-0"
+                        src="img/3195378.jpg" />
+                    <div class="absolute bottom-0 left-0 right-0 p-8 z-20">
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <span class="text-xs tracking-widest text-white/60 mb-2 block uppercase">SAAS
+                                    Platform</span>
+                                <h3 class="text-2xl font-display font-bold">NEO DASHBOARD</h3>
+                            </div>
+                            <div
+                                class="w-12 h-12 glass rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <span class="material-icons">arrow_outward</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-2">
+                <span class="material-icons text-white/40">waves</span>
+                <span class="font-display font-bold tracking-tighter text-xl">MANCY GROUP</span>
+            </div>
+            <div class="text-white/40 text-sm" data-i18n="footer_rights">
+                © 2024 Mancy Group. All rights reserved.
+            </div>
+            <div class="flex gap-6">
+                <a class="text-white/40 hover:text-white transition-colors" href="#">GitHub</a>
+                <a class="text-white/40 hover:text-white transition-colors" href="#">Twitter</a>
+                <a class="text-white/40 hover:text-white transition-colors" href="#">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+    <div class="fixed w-8 h-8 rounded-full border border-white/20 pointer-events-none z-[9999] transition-transform duration-100 hidden md:block"
+        id="cursor"></div>
+    <div class="fixed w-1 h-1 bg-white rounded-full pointer-events-none z-[9999] hidden md:block" id="cursor-dot"></div>
+    <script>
+        // Smooth Cursor Movement
+        const cursor = document.getElementById('cursor');
+        const dot = document.getElementById('cursor-dot');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.transform = `translate(${e.clientX - 16}px, ${e.clientY - 16}px)`;
+            dot.style.transform = `translate(${e.clientX - 2}px, ${e.clientY - 2}px)`;
+
+        });
+        document.addEventListener('mousedown', () => {
+            cursor.style.transform += ' scale(0.8)';
+            cursor.style.background = 'rgba(255,255,255,0.1)';
+        });
+        document.addEventListener('mouseup', () => {
+            cursor.style.transform = cursor.style.transform.replace(' scale(0.8)', '');
+            cursor.style.background = 'transparent';
+        });
+
+        // Sticky Nav Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-4');
+                nav.classList.remove('py-6');
+            } else {
+                nav.classList.add('py-6');
+                nav.classList.remove('py-4');
+            }
+        });
+
+        // Mobile Menu Logic
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        let isMenuOpen = false;
+
+        if (mobileBtn && mobileMenu) {
+            mobileBtn.addEventListener('click', () => {
+                isMenuOpen = !isMenuOpen;
+                if (isMenuOpen) {
+                    mobileMenu.classList.remove('translate-x-full');
+                    document.body.style.overflow = 'hidden';
+                    mobileBtn.querySelector('span').innerText = 'close';
+                } else {
+                    mobileMenu.classList.add('translate-x-full');
+                    document.body.style.overflow = '';
+                    mobileBtn.querySelector('span').innerText = 'menu';
+                }
+            });
+        }
+    </script>
+
+    <script src="js/translations.js"></script>
+
+</body>
+
+</html>
